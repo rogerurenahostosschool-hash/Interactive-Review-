@@ -1,0 +1,1074 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>10th Grade Science – 3rd Period Review</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0d0f1a;
+    --surface: #13162a;
+    --card: #1a1e35;
+    --border: #2a2f50;
+    --accent1: #6c63ff;
+    --accent2: #ff6584;
+    --accent3: #43e97b;
+    --accent4: #f7971e;
+    --text: #e8eaf6;
+    --muted: #8891b4;
+    --correct: #43e97b;
+    --wrong: #ff6584;
+    --radius: 16px;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* ── HERO ── */
+  .hero {
+    text-align: center;
+    padding: 80px 24px 60px;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse 80% 60% at 50% 0%, rgba(108,99,255,.25) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .hero-badge {
+    display: inline-block;
+    background: rgba(108,99,255,.2);
+    border: 1px solid rgba(108,99,255,.4);
+    color: #a89cff;
+    font-family: 'Syne', sans-serif;
+    font-size: .72rem;
+    letter-spacing: .15em;
+    text-transform: uppercase;
+    padding: 6px 18px;
+    border-radius: 100px;
+    margin-bottom: 24px;
+  }
+  .hero h1 {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(2.2rem, 6vw, 4.2rem);
+    font-weight: 800;
+    line-height: 1.1;
+    background: linear-gradient(135deg, #fff 0%, #a89cff 50%, #ff6584 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: 16px;
+  }
+  .hero p {
+    color: var(--muted);
+    font-size: 1.05rem;
+    max-width: 540px;
+    margin: 0 auto 36px;
+    line-height: 1.6;
+  }
+
+  /* ── PROGRESS BAR ── */
+  .progress-wrap {
+    max-width: 700px;
+    margin: 0 auto 16px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+  .progress-bar {
+    flex: 1;
+    height: 6px;
+    background: var(--border);
+    border-radius: 100px;
+    overflow: hidden;
+  }
+  .progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--accent1), var(--accent2));
+    border-radius: 100px;
+    transition: width .5s ease;
+    width: 0%;
+  }
+  .progress-label { font-size: .8rem; color: var(--muted); white-space: nowrap; }
+
+  /* ── SECTION TABS ── */
+  .tabs {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    padding: 0 24px 48px;
+  }
+  .tab-btn {
+    background: var(--card);
+    border: 1px solid var(--border);
+    color: var(--muted);
+    font-family: 'Syne', sans-serif;
+    font-size: .8rem;
+    font-weight: 600;
+    letter-spacing: .04em;
+    padding: 8px 20px;
+    border-radius: 100px;
+    cursor: pointer;
+    transition: all .2s;
+  }
+  .tab-btn:hover, .tab-btn.active {
+    background: var(--accent1);
+    border-color: var(--accent1);
+    color: #fff;
+  }
+
+  /* ── SECTIONS ── */
+  .section { display: none; }
+  .section.active { display: block; animation: fadeUp .4s ease; }
+  @keyframes fadeUp { from { opacity:0; transform:translateY(18px); } to { opacity:1; transform:none; } }
+
+  .section-inner {
+    max-width: 820px;
+    margin: 0 auto;
+    padding: 0 24px 80px;
+  }
+  .section-title {
+    font-family: 'Syne', sans-serif;
+    font-size: 1.5rem;
+    font-weight: 700;
+    margin-bottom: 6px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .section-title .pill {
+    font-size: .7rem;
+    background: rgba(108,99,255,.2);
+    color: #a89cff;
+    padding: 3px 10px;
+    border-radius: 100px;
+    letter-spacing: .08em;
+  }
+  .section-sub { color: var(--muted); font-size: .95rem; margin-bottom: 32px; line-height: 1.55; }
+
+  /* ── CARDS ── */
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 28px;
+    margin-bottom: 20px;
+    transition: border-color .2s;
+  }
+  .card:hover { border-color: rgba(108,99,255,.4); }
+  .card-q {
+    font-size: 1rem;
+    font-weight: 500;
+    line-height: 1.6;
+    margin-bottom: 20px;
+  }
+  .q-num {
+    display: inline-block;
+    width: 28px; height: 28px;
+    border-radius: 50%;
+    background: rgba(108,99,255,.2);
+    color: #a89cff;
+    font-family: 'Syne', sans-serif;
+    font-size: .78rem;
+    font-weight: 700;
+    text-align: center;
+    line-height: 28px;
+    margin-right: 10px;
+    flex-shrink: 0;
+  }
+
+  /* ── MULTIPLE CHOICE ── */
+  .options { display: flex; flex-direction: column; gap: 10px; }
+  .option {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 13px 18px;
+    cursor: pointer;
+    font-size: .95rem;
+    transition: all .18s;
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    text-align: left;
+  }
+  .option:hover:not(.disabled) { border-color: var(--accent1); background: rgba(108,99,255,.1); }
+  .option.correct { border-color: var(--correct); background: rgba(67,233,123,.12); }
+  .option.wrong { border-color: var(--wrong); background: rgba(255,101,132,.12); }
+  .option-letter {
+    width: 24px; height: 24px;
+    border-radius: 6px;
+    background: var(--border);
+    color: var(--muted);
+    font-family: 'Syne', sans-serif;
+    font-size: .75rem;
+    font-weight: 700;
+    text-align: center;
+    line-height: 24px;
+    flex-shrink: 0;
+    transition: all .18s;
+  }
+  .option.correct .option-letter { background: var(--correct); color: #0d0f1a; }
+  .option.wrong .option-letter { background: var(--wrong); color: #fff; }
+  .option.disabled { cursor: not-allowed; }
+
+  /* ── FEEDBACK ── */
+  .feedback {
+    margin-top: 16px;
+    padding: 14px 18px;
+    border-radius: 10px;
+    font-size: .9rem;
+    line-height: 1.55;
+    display: none;
+  }
+  .feedback.show { display: block; animation: fadeUp .3s ease; }
+  .feedback.correct-fb { background: rgba(67,233,123,.1); border: 1px solid rgba(67,233,123,.3); color: #a3f7c0; }
+  .feedback.wrong-fb { background: rgba(255,101,132,.1); border: 1px solid rgba(255,101,132,.3); color: #ffaab8; }
+  .feedback strong { display: block; margin-bottom: 4px; }
+
+  /* ── ERROR HUNT (text with errors) ── */
+  .error-text {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 22px;
+    font-size: .95rem;
+    line-height: 1.8;
+    margin-bottom: 24px;
+    position: relative;
+  }
+  .error-text .highlight { background: rgba(247,151,30,.25); border-radius: 4px; padding: 1px 3px; cursor: pointer; border-bottom: 2px solid var(--accent4); }
+  .error-text .highlight:hover { background: rgba(247,151,30,.4); }
+  .error-found { border-color: var(--accent4) !important; }
+
+  .error-table { width: 100%; border-collapse: collapse; margin-top: 10px; }
+  .error-table th {
+    background: rgba(108,99,255,.15);
+    font-family: 'Syne', sans-serif;
+    font-size: .75rem;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    padding: 10px 14px;
+    text-align: left;
+    color: #a89cff;
+    border-bottom: 1px solid var(--border);
+  }
+  .error-table td {
+    padding: 12px 14px;
+    border-bottom: 1px solid var(--border);
+    font-size: .9rem;
+    vertical-align: top;
+    line-height: 1.5;
+    color: var(--muted);
+  }
+  .error-table tr:hover td { background: rgba(255,255,255,.02); }
+
+  /* ── DRAG MATCH ── */
+  .match-wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+  @media(max-width:580px){ .match-wrap { grid-template-columns: 1fr; } }
+  .match-col { display: flex; flex-direction: column; gap: 10px; }
+  .match-col-title { font-family:'Syne',sans-serif; font-size:.75rem; letter-spacing:.1em; text-transform:uppercase; color:var(--muted); margin-bottom:4px; }
+  .draggable {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 11px 16px;
+    cursor: grab;
+    font-size: .88rem;
+    transition: all .18s;
+    user-select: none;
+    display: flex; align-items: center; gap: 8px;
+  }
+  .draggable:hover { border-color: var(--accent1); background: rgba(108,99,255,.08); }
+  .draggable.dragging { opacity: .45; transform: scale(.97); }
+  .drop-target {
+    background: var(--surface);
+    border: 2px dashed var(--border);
+    border-radius: 10px;
+    padding: 11px 16px;
+    font-size: .88rem;
+    min-height: 48px;
+    transition: all .18s;
+    color: var(--muted);
+    display: flex; align-items: center; gap: 8px;
+  }
+  .drop-target.over { border-color: var(--accent1); background: rgba(108,99,255,.1); }
+  .drop-target.filled-correct { border-color: var(--correct); border-style: solid; background: rgba(67,233,123,.1); color: var(--text); }
+  .drop-target.filled-wrong { border-color: var(--wrong); border-style: solid; background: rgba(255,101,132,.08); color: var(--text); }
+
+  /* ── FLASHCARDS ── */
+  .flashcard-area {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+  }
+  .flashcard-scene {
+    width: 100%;
+    max-width: 500px;
+    height: 240px;
+    perspective: 1200px;
+    cursor: pointer;
+  }
+  .flashcard-inner {
+    width: 100%; height: 100%;
+    position: relative;
+    transform-style: preserve-3d;
+    transition: transform .55s cubic-bezier(.4,0,.2,1);
+  }
+  .flashcard-inner.flipped { transform: rotateY(180deg); }
+  .flashcard-face {
+    position: absolute; inset: 0;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    backface-visibility: hidden;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 28px;
+    text-align: center;
+    gap: 10px;
+  }
+  .flashcard-face.back {
+    transform: rotateY(180deg);
+    background: linear-gradient(135deg, rgba(108,99,255,.15), rgba(255,101,132,.1));
+    border-color: rgba(108,99,255,.4);
+  }
+  .flashcard-face .face-label {
+    font-family:'Syne',sans-serif; font-size:.7rem; letter-spacing:.12em; text-transform:uppercase; color:var(--muted);
+  }
+  .flashcard-face .face-text { font-size: 1.15rem; font-weight: 500; line-height: 1.5; }
+  .flashcard-face .face-def { font-size: .9rem; color: #c5c8e8; line-height: 1.6; }
+  .fc-controls { display: flex; gap: 12px; }
+  .fc-btn {
+    background: var(--card);
+    border: 1px solid var(--border);
+    color: var(--text);
+    font-family: 'Syne', sans-serif;
+    font-size: .8rem;
+    font-weight: 600;
+    padding: 9px 22px;
+    border-radius: 100px;
+    cursor: pointer;
+    transition: all .18s;
+    letter-spacing: .04em;
+  }
+  .fc-btn:hover { background: var(--accent1); border-color: var(--accent1); }
+  .fc-counter { font-family:'Syne',sans-serif; font-size:.85rem; color:var(--muted); }
+
+  /* ── VOCAB QUIZ ── */
+  .vocab-input-wrap { position: relative; margin-top: 12px; }
+  .vocab-input {
+    width: 100%;
+    background: var(--surface);
+    border: 1.5px solid var(--border);
+    border-radius: 10px;
+    padding: 12px 16px;
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    font-size: .95rem;
+    outline: none;
+    transition: border-color .2s;
+  }
+  .vocab-input:focus { border-color: var(--accent1); }
+  .vocab-input.v-correct { border-color: var(--correct); }
+  .vocab-input.v-wrong { border-color: var(--wrong); }
+  .check-btn {
+    margin-top: 10px;
+    background: var(--accent1);
+    border: none;
+    color: #fff;
+    font-family: 'Syne', sans-serif;
+    font-size: .82rem;
+    font-weight: 600;
+    letter-spacing: .06em;
+    padding: 9px 22px;
+    border-radius: 100px;
+    cursor: pointer;
+    transition: opacity .18s;
+  }
+  .check-btn:hover { opacity: .85; }
+  .check-btn:disabled { opacity: .4; cursor: not-allowed; }
+
+  /* ── SCORE TOAST ── */
+  .score-box {
+    background: linear-gradient(135deg, rgba(108,99,255,.2), rgba(67,233,123,.15));
+    border: 1px solid rgba(108,99,255,.4);
+    border-radius: var(--radius);
+    padding: 24px 28px;
+    margin-top: 28px;
+    text-align: center;
+    display: none;
+  }
+  .score-box.show { display: block; animation: fadeUp .4s ease; }
+  .score-box .score-num {
+    font-family: 'Syne', sans-serif;
+    font-size: 3rem;
+    font-weight: 800;
+    background: linear-gradient(135deg, var(--accent1), var(--correct));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  .score-box p { color: var(--muted); margin-top: 6px; }
+
+  /* ── SUBMIT BTN ── */
+  .submit-btn {
+    background: linear-gradient(135deg, var(--accent1), #9c27b0);
+    border: none;
+    color: #fff;
+    font-family: 'Syne', sans-serif;
+    font-size: .9rem;
+    font-weight: 700;
+    letter-spacing: .06em;
+    padding: 14px 36px;
+    border-radius: 100px;
+    cursor: pointer;
+    margin-top: 22px;
+    transition: opacity .18s, transform .18s;
+    display: block;
+  }
+  .submit-btn:hover { opacity: .88; transform: translateY(-2px); }
+
+  /* ── DIVIDER ── */
+  .divider {
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--border), transparent);
+    margin: 36px 0;
+  }
+
+  /* ── HINT ── */
+  .hint-toggle {
+    font-size: .8rem;
+    color: var(--muted);
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin-top: 12px;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  .hint-toggle:hover { color: var(--text); }
+  .hint-box {
+    margin-top: 10px;
+    background: rgba(247,151,30,.08);
+    border: 1px solid rgba(247,151,30,.3);
+    border-radius: 10px;
+    padding: 12px 16px;
+    font-size: .85rem;
+    color: #fcd5a0;
+    display: none;
+    line-height: 1.55;
+  }
+  .hint-box.show { display: block; }
+
+  /* SCROLLBAR */
+  ::-webkit-scrollbar { width: 6px; }
+  ::-webkit-scrollbar-track { background: var(--bg); }
+  ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-badge">Mr. Roger · 10th Grade Science · 3rd Period</div>
+  <h1>Interactive<br>Study Review</h1>
+  <p>Practice the key topics from your exam — reproduction & hormones, blood circulation, nutrition, and more. No pressure, just learning!</p>
+  <div class="progress-wrap">
+    <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+    <span class="progress-label" id="progressLabel">0 / 0 answered</span>
+  </div>
+</div>
+
+<!-- TABS -->
+<div class="tabs">
+  <button class="tab-btn active" onclick="switchSection('s1',this)">🔬 Reproduction & Hormones</button>
+  <button class="tab-btn" onclick="switchSection('s2',this)">❤️ Blood Circulation</button>
+  <button class="tab-btn" onclick="switchSection('s3',this)">🥗 Nutrition & Labels</button>
+  <button class="tab-btn" onclick="switchSection('s4',this)">✅ Multiple Choice</button>
+  <button class="tab-btn" onclick="switchSection('s5',this)">📝 Short Answer</button>
+  <button class="tab-btn" onclick="switchSection('s6',this)">📚 Vocabulary Check</button>
+</div>
+
+
+<!-- ════════════════════════════════════════════
+  SECTION 1 – Reproduction & Hormones
+═════════════════════════════════════════════ -->
+<div class="section active" id="s1">
+<div class="section-inner">
+  <div class="section-title">Reproduction &amp; Hormones <span class="pill">Cycle Phases</span></div>
+  <p class="section-sub">The exam asks you to describe a reproductive cycle using proper vocabulary. Let's practice the phases, hormones, and what they do — using different scenarios from the exam image.</p>
+
+  <!-- Q1 -->
+  <div class="card">
+    <div class="card-q"><span class="q-num">1</span> During which phase of the menstrual cycle does LH (Luteinizing Hormone) surge, and what is the immediate result of this surge?</div>
+    <div class="options">
+      <div class="option" onclick="choose(this,'wrong','s1q1')"><span class="option-letter">A</span> Menstruation phase — the uterine lining begins to shed</div>
+      <div class="option" onclick="choose(this,'wrong','s1q1')"><span class="option-letter">B</span> Proliferative phase — estrogen causes the lining to rebuild</div>
+      <div class="option" onclick="choose(this,'correct','s1q1')"><span class="option-letter">C</span> Mid-cycle (around day 14) — it triggers ovulation, releasing a mature egg from the follicle</div>
+      <div class="option" onclick="choose(this,'wrong','s1q1')"><span class="option-letter">D</span> Luteal phase — progesterone drops sharply, causing the corpus luteum to form</div>
+    </div>
+    <div class="feedback" id="fb-s1q1"></div>
+    <span class="hint-toggle" onclick="toggleHint('h-s1q1')">💡 Show hint</span>
+    <div class="hint-box" id="h-s1q1">Think about what LH stands for — "Luteinizing." It's named for the corpus luteum it helps create, but the <em>surge</em> happens just <em>before</em> that structure forms.</div>
+  </div>
+
+  <!-- Q2 -->
+  <div class="card">
+    <div class="card-q"><span class="q-num">2</span> FSH (Follicle-Stimulating Hormone) is produced by the pituitary gland. What is its primary role at the beginning of the menstrual cycle?</div>
+    <div class="options">
+      <div class="option" onclick="choose(this,'wrong','s1q2')"><span class="option-letter">A</span> It thickens the endometrium in preparation for implantation</div>
+      <div class="option" onclick="choose(this,'correct','s1q2')"><span class="option-letter">B</span> It stimulates the growth and maturation of ovarian follicles</div>
+      <div class="option" onclick="choose(this,'wrong','s1q2')"><span class="option-letter">C</span> It causes vasoconstriction of uterine blood vessels, triggering menstruation</div>
+      <div class="option" onclick="choose(this,'wrong','s1q2')"><span class="option-letter">D</span> It suppresses estrogen to prevent multiple eggs from maturing at once</div>
+    </div>
+    <div class="feedback" id="fb-s1q2"></div>
+    <span class="hint-toggle" onclick="toggleHint('h-s1q2')">💡 Show hint</span>
+    <div class="hint-box" id="h-s1q2">The clue is in the name: FSH = <em>Follicle</em>-Stimulating Hormone. It jumpstarts the process at the very beginning of each cycle.</div>
+  </div>
+
+  <!-- Q3 -->
+  <div class="card">
+    <div class="card-q"><span class="q-num">3</span> After ovulation, the ruptured follicle transforms into a structure called the <strong>corpus luteum</strong>. What hormone does it mainly secrete, and what is the biological purpose of this hormone?</div>
+    <div class="options">
+      <div class="option" onclick="choose(this,'wrong','s1q3')"><span class="option-letter">A</span> Estrogen — to rebuild the uterine lining from scratch after menstruation</div>
+      <div class="option" onclick="choose(this,'wrong','s1q3')"><span class="option-letter">B</span> LH — to keep signaling the ovary to release more eggs</div>
+      <div class="option" onclick="choose(this,'correct','s1q3')"><span class="option-letter">C</span> Progesterone — to maintain and thicken the endometrium, preparing it for a possible fertilized egg</div>
+      <div class="option" onclick="choose(this,'wrong','s1q3')"><span class="option-letter">D</span> FSH — to restart follicle development in the opposite ovary</div>
+    </div>
+    <div class="feedback" id="fb-s1q3"></div>
+    <span class="hint-toggle" onclick="toggleHint('h-s1q3')">💡 Show hint</span>
+    <div class="hint-box" id="h-s1q3">"Pro-gesterone" = <em>pro</em> (favoring) + <em>gestation</em>. It prepares the environment for a potential pregnancy.</div>
+  </div>
+
+  <!-- Q4 – drag/match: hormone to function -->
+  <div class="card">
+    <div class="card-q"><span class="q-num">4</span> <strong>Match the hormone to its correct description.</strong> Drag each term to the matching description.</div>
+    <div class="match-wrap" id="matchArea">
+      <div>
+        <div class="match-col-title">Hormones</div>
+        <div class="match-col" id="dragBank">
+          <div class="draggable" draggable="true" data-val="Estrogen" ondragstart="dragStart(event)">⚗️ Estrogen</div>
+          <div class="draggable" draggable="true" data-val="Progesterone" ondragstart="dragStart(event)">⚗️ Progesterone</div>
+          <div class="draggable" draggable="true" data-val="LH" ondragstart="dragStart(event)">⚗️ LH</div>
+          <div class="draggable" draggable="true" data-val="FSH" ondragstart="dragStart(event)">⚗️ FSH</div>
+        </div>
+      </div>
+      <div>
+        <div class="match-col-title">Functions</div>
+        <div class="match-col">
+          <div class="drop-target" data-answer="FSH" ondragover="dragOver(event)" ondrop="dropItem(event)">Stimulates follicle growth in the ovary</div>
+          <div class="drop-target" data-answer="Estrogen" ondragover="dragOver(event)" ondrop="dropItem(event)">Rebuilds the uterine lining after menstruation</div>
+          <div class="drop-target" data-answer="LH" ondragover="dragOver(event)" ondrop="dropItem(event)">Triggers the release of the mature egg (ovulation)</div>
+          <div class="drop-target" data-answer="Progesterone" ondragover="dragOver(event)" ondrop="dropItem(event)">Maintains the endometrium during the luteal phase</div>
+        </div>
+      </div>
+    </div>
+    <button class="submit-btn" onclick="checkMatch()">Check Matches</button>
+    <div class="feedback" id="fb-s1q4"></div>
+  </div>
+
+</div>
+</div>
+
+
+<!-- ════════════════════════════════════════════
+  SECTION 2 – Blood Circulation (Error Hunt)
+═════════════════════════════════════════════ -->
+<div class="section" id="s2">
+<div class="section-inner">
+  <div class="section-title">Blood Circulation <span class="pill">Find the Errors</span></div>
+  <p class="section-sub">The exam gives you a paragraph with 4 errors. Below is a <em>different</em> paragraph with 4 new errors. Click the underlined parts you think are wrong — then reveal the answer table.</p>
+
+  <div class="error-text" id="errorPara">
+    The heart is a four-chambered organ located slightly to the <span class="highlight" data-error="1" onclick="markError(this)">right side of the chest</span>. It is surrounded by a membrane called the <span class="highlight" data-error="0" onclick="markError(this)">pleura</span>. Oxygenated blood from the lungs returns to the heart via the <span class="highlight" data-error="0" onclick="markError(this)">pulmonary arteries</span> and enters the <span class="highlight" data-error="0" onclick="markError(this)">right atrium</span>. From there, it passes through the <span class="highlight" data-error="0" onclick="markError(this)">mitral valve</span> into the left ventricle, which pumps it into the <span class="highlight" data-error="0" onclick="markError(this)">aorta</span>. As blood travels through the body, it loses oxygen and picks up <span class="highlight" data-error="0" onclick="markError(this)">carbon dioxide</span>, becoming deoxygenated. This blood returns to the heart through the <span class="highlight" data-error="1" onclick="markError(this)">pulmonary veins</span>, entering the right atrium. The protein responsible for carrying oxygen inside red blood cells is <span class="highlight" data-error="1" onclick="markError(this)">myoglobin</span>. The largest artery in the body is the <span class="highlight" data-error="0" onclick="markError(this)">aorta</span>, and the smallest blood vessels that allow gas exchange are called <span class="highlight" data-error="1" onclick="markError(this)">arterioles</span>.
+  </div>
+
+  <div style="display:flex;gap:12px;margin-bottom:20px;flex-wrap:wrap;">
+    <button class="submit-btn" style="margin-top:0" onclick="revealErrors()">Reveal All Errors &amp; Explanations</button>
+  </div>
+
+  <div id="errorAnswerTable" style="display:none;animation:fadeUp .4s ease">
+    <table class="error-table">
+      <thead><tr><th>#</th><th>Error</th><th>Correction</th><th>Biological Explanation</th></tr></thead>
+      <tbody>
+        <tr>
+          <td>1</td>
+          <td>"<em>right side of the chest</em>"</td>
+          <td>The heart is located slightly to the <strong>left</strong> of the midline.</td>
+          <td>About two-thirds of the heart's mass lies to the left of the sternum. Only the right atrium extends toward the right side.</td>
+        </tr>
+        <tr>
+          <td>2</td>
+          <td>"<em>pleura</em>"</td>
+          <td>The membrane surrounding the heart is the <strong>pericardium</strong>.</td>
+          <td>The pleura surrounds the lungs. The pericardium is a double-layered sac that protects and anchors the heart, and contains pericardial fluid to reduce friction.</td>
+        </tr>
+        <tr>
+          <td>3</td>
+          <td>"<em>pulmonary arteries</em>" bringing blood back</td>
+          <td>Oxygenated blood returns via the <strong>pulmonary veins</strong>.</td>
+          <td>Arteries carry blood away from the heart; veins carry blood toward it. The pulmonary veins are the only veins that carry oxygen-rich blood, from lungs to left atrium.</td>
+        </tr>
+        <tr>
+          <td>4</td>
+          <td>"<em>right atrium</em>" receiving oxygenated blood</td>
+          <td>Oxygenated blood from the lungs enters the <strong>left atrium</strong>.</td>
+          <td>In pulmonary circulation, the four pulmonary veins empty into the left atrium. The right atrium only receives deoxygenated blood from systemic veins.</td>
+        </tr>
+        <tr>
+          <td>5</td>
+          <td>"<em>pulmonary veins</em>" returning deoxygenated blood</td>
+          <td>Deoxygenated blood returns via the <strong>vena cava (superior and inferior)</strong>.</td>
+          <td>Systemic veins drain into the vena cava, not the pulmonary veins. The pulmonary veins only carry blood from the lungs.</td>
+        </tr>
+        <tr>
+          <td>6</td>
+          <td>"<em>myoglobin</em>" carries oxygen in red blood cells</td>
+          <td>The correct protein is <strong>hemoglobin</strong>.</td>
+          <td>Hemoglobin is the iron-containing protein in red blood cells that binds O₂ in the lungs and releases it in tissues. Myoglobin stores oxygen in muscle cells.</td>
+        </tr>
+        <tr>
+          <td>7</td>
+          <td>"<em>arterioles</em>" allow gas exchange</td>
+          <td>Gas exchange occurs in <strong>capillaries</strong>.</td>
+          <td>Capillaries have walls only one cell thick, allowing O₂, CO₂, nutrients, and wastes to pass by diffusion. Arterioles are small arteries that regulate blood pressure and flow.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+</div>
+</div>
+
+
+<!-- ════════════════════════════════════════════
+  SECTION 3 – Nutrition & Food Labels
+═════════════════════════════════════════════ -->
+<div class="section" id="s3">
+<div class="section-inner">
+  <div class="section-title">Nutrition &amp; Food Labels <span class="pill">Analysis</span></div>
+  <p class="section-sub">The exam tests your ability to analyze nutritional labels and make evidence-based recommendations. Practice with these related questions.</p>
+
+  <!-- Q1 -->
+  <div class="card">
+    <div class="card-q"><span class="q-num">1</span> A food product contains <strong>28g of total carbohydrates</strong>, of which <strong>22g are added sugars</strong>. What does this ratio suggest about the product's nutritional quality?</div>
+    <div class="options">
+      <div class="option" onclick="choose(this,'wrong','s3q1')"><span class="option-letter">A</span> It is a high-fiber food, since most carbohydrates are complex</div>
+      <div class="option" onclick="choose(this,'correct','s3q1')"><span class="option-letter">B</span> Most of its carbohydrate content comes from added sugars, which provide little nutritional benefit and can spike blood glucose levels</div>
+      <div class="option" onclick="choose(this,'wrong','s3q1')"><span class="option-letter">C</span> It is a good energy source for long-distance runners because simple sugars absorb slowly</div>
+      <div class="option" onclick="choose(this,'wrong','s3q1')"><span class="option-letter">D</span> The product is suitable for a diabetic athlete because 6g of complex carbs still provides steady energy</div>
+    </div>
+    <div class="feedback" id="fb-s3q1"></div>
+  </div>
+
+  <!-- Q2 -->
+  <div class="card">
+    <div class="card-q"><span class="q-num">2</span> What is the function of <strong>aspartame</strong> in a food product, and what concern does it raise for regular consumers?</div>
+    <div class="options">
+      <div class="option" onclick="choose(this,'wrong','s3q2')"><span class="option-letter">A</span> It is a preservative that prevents bacterial growth; concern: allergic reactions in some people</div>
+      <div class="option" onclick="choose(this,'wrong','s3q2')"><span class="option-letter">B</span> It is an emulsifier that keeps oils and water mixed; concern: it can disrupt fat digestion</div>
+      <div class="option" onclick="choose(this,'correct','s3q2')"><span class="option-letter">C</span> It is an artificial sweetener used to add sweetness without calories; concern: it is much sweeter than sucrose and may maintain cravings for sweet foods</div>
+      <div class="option" onclick="choose(this,'wrong','s3q2')"><span class="option-letter">D</span> It is a natural sugar alcohol derived from fruit; concern: it provides more calories than regular sugar</div>
+    </div>
+    <div class="feedback" id="fb-s3q2"></div>
+  </div>
+
+  <!-- Q3 -->
+  <div class="card">
+    <div class="card-q"><span class="q-num">3</span> Product X has <strong>80 calories</strong> but contains mostly simple sugars and artificial dyes. Product Y has <strong>210 calories</strong> but contains complex carbohydrates, protein, and unsaturated fats. For a 16-year-old who trains in basketball three times a week, which is the better choice and why?</div>
+    <div class="options">
+      <div class="option" onclick="choose(this,'wrong','s3q3')"><span class="option-letter">A</span> Product X — fewer calories always means a healthier option for athletes who want to control weight</div>
+      <div class="option" onclick="choose(this,'wrong','s3q3')"><span class="option-letter">B</span> Product X — artificial dyes add color which stimulates appetite, helping the athlete eat more</div>
+      <div class="option" onclick="choose(this,'correct','s3q3')"><span class="option-letter">C</span> Product Y — complex carbs provide sustained energy; protein supports muscle repair; unsaturated fats support cell membrane integrity, all critical for athletic performance</div>
+      <div class="option" onclick="choose(this,'wrong','s3q3')"><span class="option-letter">D</span> Both are equal — caloric content is the only factor relevant to athletic performance</div>
+    </div>
+    <div class="feedback" id="fb-s3q3"></div>
+  </div>
+
+  <!-- Q4 -->
+  <div class="card">
+    <div class="card-q"><span class="q-num">4</span> A label lists <strong>fructose corn syrup</strong> as its first ingredient. What does ingredient order on a nutrition label indicate, and what is the concern with fructose syrup specifically?</div>
+    <div class="options">
+      <div class="option" onclick="choose(this,'correct','s3q4')"><span class="option-letter">A</span> Ingredients are listed by weight (most first); fructose syrup is metabolized primarily in the liver, bypassing normal satiety hormones and potentially contributing to fat accumulation</div>
+      <div class="option" onclick="choose(this,'wrong','s3q4')"><span class="option-letter">B</span> Ingredients are listed alphabetically; fructose is dangerous because it contains more calories per gram than fat</div>
+      <div class="option" onclick="choose(this,'wrong','s3q4')"><span class="option-letter">C</span> Ingredients are listed by nutritional importance; fructose is listed first because it has the most vitamins</div>
+      <div class="option" onclick="choose(this,'wrong','s3q4')"><span class="option-letter">D</span> Ingredients are listed by safety; fructose syrup is first because it is the most regulated substance</div>
+    </div>
+    <div class="feedback" id="fb-s3q4"></div>
+  </div>
+
+</div>
+</div>
+
+
+<!-- ════════════════════════════════════════════
+  SECTION 4 – Multiple Choice Practice
+═════════════════════════════════════════════ -->
+<div class="section" id="s4">
+<div class="section-inner">
+  <div class="section-title">Multiple Choice Practice <span class="pill">New Questions</span></div>
+  <p class="section-sub">These questions cover the same topic areas as the exam but present new scenarios and choices.</p>
+
+  <!-- Q1 -->
+  <div class="card">
+    <div class="card-q"><span class="q-num">1</span> Which of the following best describes the role of <strong>lipids (fats)</strong> at the cellular level — beyond energy storage?</div>
+    <div class="options">
+      <div class="option" onclick="choose(this,'wrong','s4q1')"><span class="option-letter">A</span> They form ribosomes that produce proteins inside the nucleus</div>
+      <div class="option" onclick="choose(this,'wrong','s4q1')"><span class="option-letter">B</span> They carry genetic information from the nucleus to the cytoplasm</div>
+      <div class="option" onclick="choose(this,'correct','s4q1')"><span class="option-letter">C</span> They form the phospholipid bilayer of cell membranes, controlling what enters and exits the cell</div>
+      <div class="option" onclick="choose(this,'wrong','s4q1')"><span class="option-letter">D</span> They break down glucose molecules to release ATP during aerobic respiration</div>
+    </div>
+    <div class="feedback" id="fb-s4q1"></div>
+  </div>
+
+  <!-- Q2 -->
+  <div class="card">
+    <div class="card-q"><span class="q-num">2</span> Meiosis produces gametes with <strong>half</strong> the chromosomes of the parent cell. Why is this reduction essential for sexual reproduction?</div>
+    <div class="options">
+      <div class="option" onclick="choose(this,'wrong','s4q2')"><span class="option-letter">A</span> So that gametes are too small to be detected by the immune system</div>
+      <div class="option" onclick="choose(this,'correct','s4q2')"><span class="option-letter">B</span> So that when two gametes fuse during fertilization, the resulting zygote has the correct diploid number of chromosomes</div>
+      <div class="option" onclick="choose(this,'wrong','s4q2')"><span class="option-letter">C</span> So that gametes can replicate faster using mitosis after fertilization</div>
+      <div class="option" onclick="choose(this,'wrong','s4q2')"><span class="option-letter">D</span> So that the gametes contain only dominant genes, reducing genetic disease</div>
+    </div>
+    <div class="feedback" id="fb-s4q2"></div>
+    <span class="hint-toggle" onclick="toggleHint('h-s4q2')">💡 Show hint</span>
+    <div class="hint-box" id="h-s4q2">Haploid (n) + Haploid (n) = Diploid (2n). If gametes were already diploid, fertilization would double the chromosome count every generation.</div>
+  </div>
+
+  <!-- Q3 -->
+  <div class="card">
+    <div class="card-q"><span class="q-num">3</span> A student consistently skips breakfast and eats only one large meal a day. Which metabolic consequence is most likely over time?</div>
+    <div class="options">
+      <div class="option" onclick="choose(this,'wrong','s4q3')"><span class="option-letter">A</span> The body will adapt by producing more ATP from water alone</div>
+      <div class="option" onclick="choose(this,'wrong','s4q3')"><span class="option-letter">B</span> The digestive system will shut down non-essential organs to conserve energy</div>
+      <div class="option" onclick="choose(this,'correct','s4q3')"><span class="option-letter">C</span> The body enters prolonged low-blood-glucose states, causing muscle protein to be broken down for energy (catabolism), and metabolism may slow as an adaptive response</div>
+      <div class="option" onclick="choose(this,'wrong','s4q3')"><span class="option-letter">D</span> The pancreas will stop producing insulin permanently to prevent hypoglycemia</div>
+    </div>
+    <div class="feedback" id="fb-s4q3"></div>
+  </div>
+
+</div>
+</div>
+
+
+<!-- ════════════════════════════════════════════
+  SECTION 5 – Short Answer Practice
+═════════════════════════════════════════════ -->
+<div class="section" id="s5">
+<div class="section-inner">
+  <div class="section-title">Short Answer Practice <span class="pill">Think &amp; Write</span></div>
+  <p class="section-sub">These are open-ended questions similar to the exam format. Review the model answers after writing yours.</p>
+
+  <!-- Q1 -->
+  <div class="card">
+    <div class="card-q"><span class="q-num">1</span> If a person has a <strong>vitamin C deficiency</strong>, predict a chain reaction across multiple body systems. Mention at least two body systems and use correct biological vocabulary.</div>
+    <div style="margin-top:12px;">
+      <textarea class="vocab-input" rows="5" style="resize:vertical" placeholder="Write your answer here..."></textarea>
+    </div>
+    <button class="submit-btn" onclick="revealSA('sa1')">Reveal Model Answer</button>
+    <div class="feedback correct-fb" id="sa1" style="display:none;margin-top:14px">
+      <strong>Model Answer:</strong>
+      Vitamin C is essential for collagen synthesis, the structural protein that forms connective tissue, skin, blood vessel walls, and cartilage. A deficiency leads to <em>scurvy</em>: collagen fibers weaken, causing blood vessels to become fragile and bleed easily (circulatory system). Wounds fail to heal properly (integumentary system) because collagen is required for tissue repair. The immune system is also compromised because vitamin C is a powerful antioxidant that supports white blood cell function; deficiency increases susceptibility to infections. In joints, degraded cartilage causes pain and swelling (musculoskeletal system). Additionally, iron absorption in the small intestine is reduced because vitamin C normally converts Fe³⁺ to the more absorbable Fe²⁺, potentially leading to iron-deficiency anemia (circulatory system, digestive system).
+    </div>
+  </div>
+
+  <!-- Q2 -->
+  <div class="card">
+    <div class="card-q"><span class="q-num">2</span> Explain the difference between <strong>systemic circulation</strong> and <strong>pulmonary circulation</strong>. Include where each begins, where it goes, and what it accomplishes.</div>
+    <div style="margin-top:12px;">
+      <textarea class="vocab-input" rows="5" style="resize:vertical" placeholder="Write your answer here..."></textarea>
+    </div>
+    <button class="submit-btn" onclick="revealSA('sa2')">Reveal Model Answer</button>
+    <div class="feedback correct-fb" id="sa2" style="display:none;margin-top:14px">
+      <strong>Model Answer:</strong>
+      <strong>Pulmonary circulation</strong> is the loop between the heart and the lungs. It begins in the right ventricle, which pumps deoxygenated blood through the pulmonary arteries to the lungs. In the lung capillaries, gas exchange occurs: CO₂ diffuses out and O₂ is absorbed. Oxygenated blood returns via the pulmonary veins to the left atrium. Its purpose is to re-oxygenate the blood and remove CO₂.<br><br>
+      <strong>Systemic circulation</strong> is the loop between the heart and the rest of the body. It begins in the left ventricle, which pumps oxygenated blood through the aorta and into arteries supplying all organs and tissues. Capillaries deliver O₂ and nutrients, and pick up CO₂ and metabolic wastes. Deoxygenated blood returns via veins and the vena cava to the right atrium. Together, both circuits maintain homeostasis by continuously supplying oxygen and removing waste products.
+    </div>
+  </div>
+
+</div>
+</div>
+
+
+<!-- ════════════════════════════════════════════
+  SECTION 6 – Vocabulary Check
+═════════════════════════════════════════════ -->
+<div class="section" id="s6">
+<div class="section-inner">
+  <div class="section-title">Vocabulary Check <span class="pill">Flashcards + Quiz</span></div>
+  <p class="section-sub">Master the key terms from all topics. First study the flashcards — click to flip — then test yourself with the fill-in quiz below.</p>
+
+  <!-- FLASHCARDS -->
+  <div class="flashcard-area" id="flashcardArea">
+    <div class="flashcard-scene" onclick="flipCard()">
+      <div class="flashcard-inner" id="fcInner">
+        <div class="flashcard-face front">
+          <span class="face-label">Term</span>
+          <span class="face-text" id="fcTerm">Loading…</span>
+          <span style="font-size:.78rem;color:var(--muted);margin-top:8px">Click to reveal definition</span>
+        </div>
+        <div class="flashcard-face back">
+          <span class="face-label">Definition</span>
+          <span class="face-def" id="fcDef"></span>
+        </div>
+      </div>
+    </div>
+    <div class="fc-controls">
+      <button class="fc-btn" onclick="prevCard()">← Prev</button>
+      <span class="fc-counter" id="fcCounter">1 / 16</span>
+      <button class="fc-btn" onclick="nextCard()">Next →</button>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- VOCAB FILL-IN QUIZ -->
+  <div style="font-family:'Syne',sans-serif;font-size:1rem;font-weight:700;margin-bottom:18px;">Fill-in Vocabulary Quiz</div>
+  <p class="section-sub" style="margin-bottom:28px">Read the definition and type the matching vocabulary term. Spelling counts!</p>
+
+  <div id="vocabQuiz"></div>
+
+  <button class="submit-btn" onclick="checkVocab()">Check All Answers</button>
+  <div class="score-box" id="vocabScore">
+    <div class="score-num" id="vocabScoreNum">—</div>
+    <p id="vocabScoreMsg"></p>
+  </div>
+
+</div>
+</div>
+
+
+<!-- ════════════════════════════════
+  SCRIPTS
+════════════════════════════════ -->
+<script>
+// ── Global state ──
+let totalQ = 0, answered = 0;
+function updateProgress(){
+  const pct = totalQ ? Math.round(answered/totalQ*100) : 0;
+  document.getElementById('progressFill').style.width = pct+'%';
+  document.getElementById('progressLabel').textContent = `${answered} / ${totalQ} answered`;
+}
+
+// ── Tab switching ──
+function switchSection(id, btn){
+  document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  btn.classList.add('active');
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+// ── Multiple choice ──
+const correctFeedbacks = {
+  's1q1': 'Correct! The LH surge occurs around day 14 and directly triggers ovulation — the release of the mature oocyte from the dominant follicle.',
+  's1q2': 'Correct! FSH binds to receptors on follicular cells, stimulating them to grow and produce estrogen.',
+  's1q3': 'Correct! After ovulation, the empty follicle becomes the corpus luteum (yellow body) and secretes progesterone to prepare the endometrium for implantation.',
+  's3q1': 'Correct! When 22 of 28g of carbs are added sugars, the food offers little fiber, few micronutrients, and will cause rapid blood glucose spikes followed by crashes.',
+  's3q2': 'Correct! Aspartame is ~200× sweeter than sugar. While it adds no calories, regular use may reinforce preferences for extremely sweet tastes.',
+  's3q3': 'Correct! Caloric density must be read alongside macronutrient quality. Complex carbs → sustained energy. Protein → muscle synthesis. Unsaturated fats → anti-inflammatory support.',
+  's3q4': 'Correct! By law, ingredients are listed from most to least by weight. Fructose is processed in the liver, and excess amounts are converted to triglycerides, unlike glucose which is distributed to all cells.',
+  's4q1': 'Correct! Phospholipids have a hydrophilic head and hydrophobic tail, forming a bilayer that selectively controls membrane permeability.',
+  's4q2': 'Correct! Meiosis reduces chromosome number from 2n to n. Fertilization (n + n = 2n) restores the species-appropriate diploid number.',
+  's4q3': 'Correct! Without regular glucose intake, glucagon triggers glycogenolysis and then gluconeogenesis — breaking down amino acids from muscle to maintain blood sugar.',
+};
+const wrongFeedback = 'Not quite. Review the hint and try again — or check your notes on this topic!';
+const questionIds = ['s1q1','s1q2','s1q3','s3q1','s3q2','s3q3','s3q4','s4q1','s4q2','s4q3'];
+totalQ = questionIds.length;
+updateProgress();
+
+function choose(el, result, qid){
+  const card = el.closest('.card');
+  if(card.querySelector('.option.correct') || card.querySelector('.option.wrong')) return;
+  const opts = card.querySelectorAll('.option');
+  opts.forEach(o=>o.classList.add('disabled'));
+  el.classList.add(result);
+  const fb = document.getElementById('fb-'+qid);
+  fb.classList.add('show');
+  if(result==='correct'){
+    fb.classList.add('correct-fb');
+    fb.innerHTML = '<strong>✅ Correct!</strong> ' + (correctFeedbacks[qid]||'');
+    // highlight correct
+    answered++; updateProgress();
+  } else {
+    fb.classList.add('wrong-fb');
+    fb.innerHTML = '<strong>❌ ' + wrongFeedback + '</strong>';
+    // show correct
+    opts.forEach(o=>{
+      if(!o.classList.contains('wrong')) o.classList.add('correct');
+    });
+  }
+}
+
+// ── Hints ──
+function toggleHint(id){
+  const box = document.getElementById(id);
+  box.classList.toggle('show');
+}
+
+// ── Drag match ──
+let dragging = null;
+function dragStart(e){ dragging = e.target; e.target.classList.add('dragging'); }
+function dragOver(e){ e.preventDefault(); e.currentTarget.classList.add('over'); }
+function dropItem(e){
+  e.preventDefault();
+  const target = e.currentTarget;
+  target.classList.remove('over');
+  if(!dragging) return;
+  target.innerHTML = dragging.innerHTML;
+  target.dataset.dropped = dragging.dataset.val;
+  dragging.classList.remove('dragging');
+  dragging = null;
+}
+function checkMatch(){
+  const targets = document.querySelectorAll('.drop-target');
+  let correct = 0;
+  targets.forEach(t=>{
+    t.classList.remove('filled-correct','filled-wrong');
+    if(t.dataset.dropped){
+      if(t.dataset.dropped === t.dataset.answer){
+        t.classList.add('filled-correct'); correct++;
+      } else {
+        t.classList.add('filled-wrong');
+      }
+    }
+  });
+  const fb = document.getElementById('fb-s1q4');
+  fb.classList.add('show');
+  if(correct===4){
+    fb.classList.remove('wrong-fb'); fb.classList.add('correct-fb');
+    fb.innerHTML='<strong>✅ Perfect! All 4 matched correctly.</strong> You know your reproductive hormones!';
+    answered++; updateProgress();
+  } else {
+    fb.classList.remove('correct-fb'); fb.classList.add('wrong-fb');
+    fb.innerHTML=`<strong>${correct}/4 correct.</strong> Check the red ones and try again!`;
+  }
+}
+
+// ── Error hunt ──
+let errorsFound = 0;
+function markError(el){
+  if(el.classList.contains('error-found')) return;
+  el.classList.add('error-found');
+  errorsFound++;
+}
+function revealErrors(){
+  document.getElementById('errorAnswerTable').style.display='block';
+  document.getElementById('errorAnswerTable').scrollIntoView({behavior:'smooth',block:'start'});
+}
+
+// ── Short answer reveal ──
+function revealSA(id){
+  const el = document.getElementById(id);
+  el.style.display='block';
+  el.style.animation='fadeUp .4s ease';
+}
+
+// ── Flashcards ──
+const cards = [
+  {term:'Ovulation', def:'The release of a mature oocyte (egg) from the Graafian follicle in the ovary, triggered by the LH surge around day 14 of the menstrual cycle.'},
+  {term:'Endometrium', def:'The inner mucous membrane lining the uterus. It thickens during the proliferative phase and is shed during menstruation if fertilization does not occur.'},
+  {term:'Corpus Luteum', def:'The temporary endocrine structure formed from the ruptured follicle after ovulation. It secretes progesterone to maintain the endometrium.'},
+  {term:'Hemoglobin', def:'The iron-containing protein found in red blood cells (erythrocytes) that binds oxygen in the lungs and transports it to tissues throughout the body.'},
+  {term:'Pulmonary Circulation', def:'The circuit of blood flow between the heart and the lungs, carrying deoxygenated blood from the right ventricle and returning oxygenated blood to the left atrium.'},
+  {term:'Systemic Circulation', def:'The circuit of blood flow between the heart and the rest of the body, distributing oxygenated blood from the left ventricle to all tissues.'},
+  {term:'Aorta', def:'The largest artery in the body, arising from the left ventricle. It is the main trunk of the systemic circulation.'},
+  {term:'Capillaries', def:'The smallest and thinnest blood vessels (one cell thick) where gas exchange, nutrient delivery, and waste removal occur between blood and body tissues.'},
+  {term:'Pericardium', def:'The double-layered membranous sac enclosing the heart. It protects the heart, anchors it to surrounding structures, and contains pericardial fluid to reduce friction.'},
+  {term:'Macronutrients', def:'Nutrients required in large amounts for energy and body function: carbohydrates, proteins, and lipids (fats). Each provides a specific caloric value per gram.'},
+  {term:'Fructose', def:'A simple monosaccharide (fruit sugar) metabolized primarily in the liver. Excess fructose can be converted to triglycerides, contributing to fat accumulation.'},
+  {term:'Collagen', def:'The most abundant structural protein in the human body. It provides tensile strength to connective tissues, skin, tendons, cartilage, and blood vessel walls. Requires Vitamin C for synthesis.'},
+  {term:'Meiosis', def:'A type of cell division that produces four genetically unique haploid (n) gametes from one diploid (2n) parent cell. Essential for sexual reproduction.'},
+  {term:'Progesterone', def:'A steroid hormone secreted by the corpus luteum and placenta. It maintains the uterine lining, inhibits further ovulation during pregnancy, and regulates the luteal phase.'},
+  {term:'Estrogen', def:'The primary female sex hormone, secreted mainly by ovarian follicles. It promotes the development of secondary sex characteristics and stimulates proliferation of the endometrium.'},
+  {term:'Homeostasis', def:'The process by which organisms regulate their internal environment (temperature, pH, glucose levels, etc.) to maintain stable conditions necessary for survival despite external changes.'},
+];
+let fcIndex = 0;
+function renderCard(){
+  const c = cards[fcIndex];
+  document.getElementById('fcTerm').textContent = c.term;
+  document.getElementById('fcDef').textContent = c.def;
+  document.getElementById('fcCounter').textContent = `${fcIndex+1} / ${cards.length}`;
+  document.getElementById('fcInner').classList.remove('flipped');
+}
+function flipCard(){ document.getElementById('fcInner').classList.toggle('flipped'); }
+function nextCard(){ fcIndex=(fcIndex+1)%cards.length; renderCard(); }
+function prevCard(){ fcIndex=(fcIndex-1+cards.length)%cards.length; renderCard(); }
+renderCard();
+
+// ── Vocab Fill-in Quiz ──
+const vocabQuestions = [
+  {def:'The process of releasing a mature egg from the ovary, triggered by an LH surge.', answer:'ovulation'},
+  {def:'The temporary gland formed after ovulation that secretes progesterone.', answer:'corpus luteum'},
+  {def:'The iron-containing protein in red blood cells that transports oxygen.', answer:'hemoglobin'},
+  {def:'The thinnest blood vessels where gas and nutrient exchange occurs.', answer:'capillaries'},
+  {def:'The largest artery in the body, which carries oxygenated blood from the left ventricle.', answer:'aorta'},
+  {def:'The membrane that surrounds and protects the heart.', answer:'pericardium'},
+  {def:'The process by which living organisms regulate their internal conditions to remain stable.', answer:'homeostasis'},
+  {def:'The type of cell division that produces haploid gametes for sexual reproduction.', answer:'meiosis'},
+  {def:'The hormone that maintains the uterine lining after ovulation.', answer:'progesterone'},
+  {def:'Nutrients needed in large amounts: carbohydrates, proteins, and fats.', answer:'macronutrients'},
+];
+
+const qWrap = document.getElementById('vocabQuiz');
+vocabQuestions.forEach((q,i)=>{
+  const div = document.createElement('div');
+  div.className='card';
+  div.innerHTML=`<div class="card-q"><span class="q-num">${i+1}</span>${q.def}</div>
+<div class="vocab-input-wrap"><input class="vocab-input" type="text" id="vi${i}" placeholder="Type the term…" autocomplete="off" spellcheck="false"></div>
+<div class="feedback" id="vfb${i}"></div>`;
+  qWrap.appendChild(div);
+});
+totalQ += vocabQuestions.length;
+updateProgress();
+
+function checkVocab(){
+  let correct = 0;
+  vocabQuestions.forEach((q,i)=>{
+    const inp = document.getElementById('vi'+i);
+    const val = inp.value.trim().toLowerCase();
+    const ans = q.answer.toLowerCase();
+    const fb = document.getElementById('vfb'+i);
+    fb.classList.add('show');
+    inp.classList.remove('v-correct','v-wrong');
+    if(val===ans || val.replace(/\s+/g,' ')===ans){
+      inp.classList.add('v-correct');
+      fb.className='feedback show correct-fb';
+      fb.innerHTML='<strong>✅ Correct!</strong>';
+      correct++;
+    } else {
+      inp.classList.add('v-wrong');
+      fb.className='feedback show wrong-fb';
+      fb.innerHTML=`<strong>❌ The answer is: <em>${q.answer.charAt(0).toUpperCase()+q.answer.slice(1)}</em></strong>`;
+    }
+  });
+  const pct = Math.round(correct/vocabQuestions.length*100);
+  const scoreBox = document.getElementById('vocabScore');
+  document.getElementById('vocabScoreNum').textContent = `${correct}/${vocabQuestions.length}`;
+  let msg = pct===100 ? '🎉 Perfect score! You are exam-ready.' :
+            pct>=70 ? '👍 Good work! Review the ones you missed.' :
+            '📖 Keep studying — review the flashcards and try again.';
+  document.getElementById('vocabScoreMsg').textContent = msg;
+  scoreBox.classList.add('show');
+  scoreBox.scrollIntoView({behavior:'smooth',block:'center'});
+}
+
+</script>
+</body>
+</html>
